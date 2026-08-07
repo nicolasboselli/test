@@ -10,7 +10,16 @@
   --red: #ff6a4a;
   --text: #e8eef4;
   --muted: rgba(232, 238, 244, 0.55);
-  --font: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  /* No webfont: a strict CSP blocks font CDNs, so the condensed look has to
+     come from faces already on the machine. font-stretch pulls variable and
+     system grotesques in where the named families are missing. */
+  --font: "Barlow Condensed", "Roboto Condensed", "Arial Narrow",
+          "Liberation Sans Narrow", "DejaVu Sans Condensed", "Helvetica Neue",
+          system-ui, sans-serif;
+}
+
+html {
+  font-stretch: 87.5%;
 }
 
 * { box-sizing: border-box; }

@@ -5,7 +5,9 @@
 import { clamp, fmt, TAU } from '../core/math.js';
 import { WEAPON_SPECS } from '../entities/ordnance.js';
 
-const FONT = '"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif';
+// Matches the --font stack in the stylesheet; no webfont is loadable
+// under the artifact CSP, so both must degrade the same way.
+const FONT = '"Barlow Condensed", "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", system-ui, sans-serif';
 const AMBER = '#ffc861';
 const CYAN = '#7fe0d6';
 const RED = '#ff6a4a';

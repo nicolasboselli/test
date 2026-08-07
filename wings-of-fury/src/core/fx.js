@@ -411,7 +411,7 @@ export class FloatingText {
       // Undo the camera's Y flip so glyphs read the right way up.
       ctx.scale(1 / camera.scale, -1 / camera.scale);
       ctx.globalAlpha = a;
-      ctx.font = `${it.weight} ${it.size}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+      ctx.font = `${it.weight} ${it.size}px "Barlow Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.lineWidth = 3;
       ctx.strokeStyle = 'rgba(6,12,22,0.85)';

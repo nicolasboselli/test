@@ -181,7 +181,7 @@ export class Carrier extends Destructible {
         ctx.save();
         ctx.scale(1, -1);
         ctx.fillStyle = 'rgba(236,242,248,0.5)';
-        ctx.font = '700 26px "Barlow Condensed", "Arial Narrow", sans-serif';
+        ctx.font = '700 26px "Barlow Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('19', -170, -this.deckY + 22);
         ctx.restore();

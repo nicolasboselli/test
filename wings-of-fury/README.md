@@ -11,7 +11,10 @@ is generated at runtime.
 
 ## Running it
 
-ES modules will not load from `file://`, so serve the folder:
+The quickest way is the prebuilt single file — open `dist/wings-of-fury.html`
+straight off disk, no server needed.
+
+To run from source, ES modules will not load over `file://`, so serve the folder:
 
 ```sh
 cd wings-of-fury
@@ -20,7 +23,17 @@ python3 -m http.server 8000
 ```
 
 Any static server works (`npx serve`, `npx http-server`, GitHub Pages). There is
-no build step, no package manager, and no dependencies.
+no package manager and no dependencies.
+
+Rebuild the single-file version after changing anything under `src/` or `css/`:
+
+```sh
+node tools/bundle.mjs
+```
+
+It flattens the modules and the stylesheet into one classic script, which is
+also what makes the file work without a server. The build fails loudly if two
+modules ever declare the same top-level name.
 
 ## Controls
 
@@ -114,6 +127,7 @@ src/
   ui/
     hud.js                canvas instruments, tactical strip, approach aid
     screens.js            title, briefing, rearm, debrief
+tools/bundle.mjs          flattens everything into dist/wings-of-fury.html
 ```
 
 ## Credits
