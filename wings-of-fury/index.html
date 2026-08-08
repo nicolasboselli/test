@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#05080e">
+  <title>Wings of Fury — Modern</title>
+  <meta name="description" content="A modern vector reinterpretation of the 1987 carrier strike classic.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>✈️</text></svg>">
+</head>
+<body>
+  <canvas id="game" aria-label="Wings of Fury game view"></canvas>
+  <div id="ui"></div>
+
+  <noscript>
+    <div class="fallback">
+      <h1>WINGS OF FURY</h1>
+      <p>This game needs JavaScript enabled.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="src/main.js"></script>
+  <script>
+    // ES modules are blocked over file://. Say so instead of showing a black screen.
+    if (location.protocol === 'file:') {
+      document.body.insertAdjacentHTML('beforeend',
+        '<div class="fallback"><h1>SERVE THIS FOLDER</h1>' +
+        '<p>Modules will not load from <code>file://</code>.</p>' +
+        '<p>Run <code>python3 -m http.server</code> in this directory, ' +
+        'then open <code>http://localhost:8000</code>.</p></div>');
+    }
+  </script>
+</body>
+</html>
